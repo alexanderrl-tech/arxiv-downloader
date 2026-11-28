@@ -1,0 +1,39 @@
+# The target is academic research papers, specifically arXiv papers. 
+# Your app.py was already built for that (arXiv search, PDF viewer, paper citations),
+#  and the “literature-review agent” direction we settled on builds on it. It would:
+# Find and ingest papers on a topic
+# Answer questions with citations (paper title and page)
+# Compare methods across papers in a table
+# Flag where papers disagree
+
+# config.py constants first, then replace the hardcoded values in the old file and run it.
+# retrieval.py (vector store and format_docs).
+# llm.py (LLM, parser, prompt, chain, answer function).
+# ingest.py (download and sync).
+# Slim app.py down to the UI.
+
+# def parse_deepseek_response(text):
+    # reasoning_match = re.search(r"<think>(.*?)</think>", text, re.DOTALL)
+    # r"<think>(.*?)</think>" it doesn't care as long as it has the <think></think>
+    # re.DOTALL : CRITICAL. Normally, . in code means "any character except a new line." 
+    # But reasoning blocks have many paragraphs (new lines). 
+    # DOTALL makes the code to not stop at \n
+
+    # reasoning = reasoning_match.group(1).strip() if reasoning_match else None
+    # .group(1) to not inclue the tag <think>, .strip() to erase extra spaces
+    # to avoid crashing, implements None output if no <think>
+
+    # Remove the <think> block to get the final answer
+    # answer = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    # re.sub(pattern, replace, string, count=0, flags=0)
+    # count : an integer that limits how many times the replacement happens.
+    # can combine multiple flags using the "pipe" symbol (|), like flags=re.DOTALL | re.IGNORECASE
+    # DOTALL should always be used
+    # .* (Greedy): It tries to find the last possible </think> in the whole document.
+    # .*? (Non-Greedy): It stops at the first </think>
+    # return reasoning, answer
+
+
+# EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
+# EMBEDDING_MODEL = "all-MiniLM-L6-v2" -- Max Token: 
+# EMBEDDING_MODEL = "bge-m3"
